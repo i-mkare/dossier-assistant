@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossier d'installation — Assistant·e de langue en France</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EEE1;
+    --paper-dark:#e8e0cc;
+    --ink:#1D2B44;
+    --ink-light:#4a5a78;
+    --seal:#A6352C;
+    --seal-dark:#7e2620;
+    --validated:#5B7553;
+    --gold:#B08D57;
+    --card-shadow: 0 1px 2px rgba(29,43,68,0.08), 0 4px 12px rgba(29,43,68,0.06);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 20% 5%, rgba(176,141,87,0.06), transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(29,43,68,0.05), transparent 45%);
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+  }
+  ::selection{background:var(--gold); color:var(--paper);}
+
+  /* ---------- header / cover ---------- */
+  header.cover{
+    background:var(--ink);
+    color:var(--paper);
+    padding:2.6rem 1.5rem 4.2rem;
+    position:relative;
+    overflow:hidden;
+  }
+  header.cover::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 40px);
+    pointer-events:none;
+  }
+  .cover-inner{max-width:900px;margin:0 auto;position:relative;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex; align-items:center; gap:0.6rem;
+  }
+  .eyebrow::before{content:"§";font-size:1rem;}
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:clamp(1.8rem, 4.5vw, 2.9rem);
+    line-height:1.08;
+    margin:0.5rem 0 0.6rem;
+    max-width:14ch;
+  }
+  .cover-sub{
+    font-size:0.98rem;
+    color:#c9d0dd;
+    max-width:52ch;
+    line-height:1.5;
+    margin-bottom:1.6rem;
+  }
+  .progress-plate{
+    display:inline-flex;
+    align-items:center;
+    gap:1rem;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:4px;
+    padding:0.85rem 1.1rem;
+  }
+  .progress-ring{
+    width:52px;height:52px;flex-shrink:0;
+  }
+  .progress-num{font-family:'Fraunces', serif; font-weight:700; font-size:1.5rem;}
+  .progress-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:#a9b2c4;
+  }
+
+  /* folder tabs, overlapping cover */
+  nav.tabs{
+    max-width:900px;
+    margin:-2.4rem auto 0;
+    padding:0 1.5rem;
+    display:flex;
+    gap:0.35rem;
+    overflow-x:auto;
+    scrollbar-width:none;
+    position:relative;
+  }
+  nav.tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.74rem;
+    letter-spacing:0.02em;
+    white-space:nowrap;
+    background:var(--paper-dark);
+    color:var(--ink-light);
+    border:1px solid rgba(29,43,68,0.12);
+    border-bottom:none;
+    padding:0.7rem 1rem 0.6rem;
+    border-radius:6px 6px 0 0;
+    cursor:pointer;
+    transition:background 0.15s, color 0.15s, transform 0.1s;
+    position:relative;
+    top:2px;
+  }
+  .tab:hover{background:#ece4d0; color:var(--ink);}
+  .tab.active{
+    background:var(--paper);
+    color:var(--ink);
+    font-weight:600;
+    top:0;
+    border-bottom:1px solid var(--paper);
+    box-shadow:0 -2px 8px rgba(29,43,68,0.05);
+  }
+  .tab .count{color:var(--validated); margin-left:0.35rem;}
+
+  /* ---------- main ---------- */
+  main{
+    max-width:900px;
+    margin:0 auto;
+    padding:1.8rem 1.5rem 4rem;
+    border-top:1px solid rgba(29,43,68,0.1);
+  }
+  .cat-heading{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom:1.1rem;
+    gap:1rem;
+  }
+  .cat-heading h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.5rem;
+    margin:0;
+  }
+  .cat-heading p{
+    font-size:0.85rem;
+    color:var(--ink-light);
+    margin:0.2rem 0 0;
+  }
+
+  .item{
+    background:#fbf8f0;
+    border:1px solid rgba(29,43,68,0.1);
+    border-radius:8px;
+    box-shadow:var(--card-shadow);
+    margin-bottom:0.9rem;
+    position:relative;
+    overflow:hidden;
+    transition:border-color 0.2s;
+  }
+  .item.done{border-color:rgba(91,117,83,0.35);}
+  .item-row{
+    display:flex;
+    align-items:flex-start;
+    gap:0.9rem;
+    padding:1rem 1.1rem;
+    cursor:pointer;
+  }
+  .checkbox{
+    width:26px;height:26px;flex-shrink:0;
+    border:2px solid var(--ink);
+    border-radius:50%;
+    margin-top:0.15rem;
+    display:flex;align-items:center;justify-content:center;
+    transition:border-color 0.2s, background 0.2s;
+  }
+  .item.done .checkbox{border-color:var(--validated); background:var(--validated);}
+  .checkbox svg{width:14px;height:14px;opacity:0;transform:scale(0.5);transition:opacity 0.2s, transform 0.2s;}
+  .item.done .checkbox svg{opacity:1;transform:scale(1);}
+
+  .item-body{flex:1; min-width:0;}
+  .item-title-row{display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;}
+  .item-title{font-weight:600; font-size:1rem;}
+  .item.done .item-title{color:var(--ink-light); text-decoration:line-through; text-decoration-color:rgba(74,90,120,0.5);}
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.62rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    padding:0.15rem 0.45rem;
+    border-radius:3px;
+    border:1px solid currentColor;
+  }
+  .tag.noneu{color:var(--seal);}
+  .tag.urgent{color:var(--seal); background:rgba(166,53,44,0.08);}
+  .item-summary{font-size:0.88rem; color:var(--ink-light); margin-top:0.25rem; line-height:1.45;}
+
+  .chevron{
+    margin-left:auto; flex-shrink:0; margin-top:0.3rem;
+    transition:transform 0.2s;
+    color:var(--ink-light);
+  }
+  .item.expanded .chevron{transform:rotate(180deg);}
+
+  .item-details{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.25s ease;
+  }
+  .item.expanded .item-details{max-height:400px;}
+  .item-details-inner{
+    padding:0 1.1rem 1.1rem 3rem;
+    font-size:0.87rem;
+    line-height:1.55;
+    color:var(--ink);
+  }
+  .item-details-inner ul{margin:0.3rem 0 0; padding-left:1.1rem;}
+  .item-details-inner li{margin-bottom:0.3rem;}
+
+  /* stamp */
+  .stamp{
+    position:absolute;
+    top:0.7rem; right:1.1rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.62rem;
+    letter-spacing:0.08em;
+    color:var(--seal);
+    border:2px solid var(--seal);
+    border-radius:4px;
+    padding:0.2rem 0.5rem;
+    transform:rotate(-9deg) scale(0);
+    opacity:0;
+    pointer-events:none;
+    text-transform:uppercase;
+  }
+  .item.stamped .stamp{
+    animation:stampdown 0.4s cubic-bezier(.36,1.8,.4,1) forwards;
+  }
+  @keyframes stampdown{
+    0%{transform:rotate(-9deg) scale(2.2); opacity:0;}
+    60%{transform:rotate(-9deg) scale(0.9); opacity:1;}
+    100%{transform:rotate(-9deg) scale(1); opacity:1;}
+  }
+  .item.done .stamp{opacity:1; transform:rotate(-9deg) scale(1);}
+
+  footer{
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    color:var(--ink-light);
+    padding:1.5rem;
+    opacity:0.7;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  a{color:var(--ink);}
+
+  .reset-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    color:var(--ink-light);
+    background:none;
+    border:1px solid rgba(29,43,68,0.2);
+    border-radius:4px;
+    padding:0.3rem 0.6rem;
+    cursor:pointer;
+  }
+  .reset-btn:hover{border-color:var(--seal); color:var(--seal);}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-inner">
+    <div class="eyebrow">Dossier personnel</div>
+    <h1>S'installer en France comme assistant·e de langue</h1>
+    <p class="cover-sub">Le parcours administratif complet — du visa au premier bulletin de salaire — pour les assistant·es de langue étrangère accueilli·es dans un établissement scolaire français.</p>
+    <div class="progress-plate">
+      <svg class="progress-ring" viewBox="0 0 52 52">
+        <circle cx="26" cy="26" r="22" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="4"/>
+        <circle id="ringFg" cx="26" cy="26" r="22" fill="none" stroke="#B08D57" stroke-width="4" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="138" transform="rotate(-90 26 26)"/>
+      </svg>
+      <div>
+        <div><span class="progress-num" id="doneCount">0</span><span style="color:#a9b2c4; font-size:0.95rem;"> / <span id="totalCount">0</span></span></div>
+        <div class="progress-label">étapes tamponnées</div>
+      </div>
+      <button class="reset-btn" id="resetBtn" style="margin-left:0.8rem;">Réinitialiser</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs"></nav>
+
+<main id="main"></main>
+
+<footer>Dossier n° 2026-AL · Édition générale — vérifiez toujours les démarches en cours sur les sites officiels (service-public.fr, ameli.fr, caf.fr)</footer>
+
+<script>
+const DATA = [
+  {
+    id:'depart', label:'Avant le départ', desc:'Ce qui se prépare depuis votre pays d\'origine.',
+    items:[
+      {t:"Visa long séjour valant titre de séjour (VLS-TS)", tag:"Non-UE", u:true,
+       s:"Pour les ressortissant·es hors UE/EEE/Suisse : demande sur France-Visas une fois l'arrêté de nomination reçu.",
+       d:["Le dossier se dépose sur le site France-Visas puis auprès du consulat compétent.","Prévoyez l'arrêté de nomination, une preuve de logement (même provisoire) et un justificatif financier.","Comptez plusieurs semaines de délai : ne repoussez pas cette étape."]},
+      {t:"Arrêté de nomination et contrat", 
+       s:"Le document officiel du rectorat/de l'académie confirmant l'établissement, les dates et la quotité horaire.",
+       d:["Indispensable pour le visa, l'inscription à l'école et l'ouverture du compte bancaire.","Gardez plusieurs copies (papier et numérique) : il vous sera redemandé à chaque étape."]},
+      {t:"Assurance santé et voyage de départ",
+       s:"Une couverture qui vous protège dès l'arrivée, avant que la sécurité sociale française ne prenne le relais.",
+       d:["La sécurité sociale française met souvent plusieurs semaines à être active.","Une assurance voyage/santé internationale comble ce délai."]},
+      {t:"Ouverture d'un compte bancaire à distance",
+       s:"Certaines banques et néobanques permettent d'ouvrir un compte avant l'arrivée avec une adresse étrangère.",
+       d:["Utile pour recevoir votre premier salaire sans attendre.","Vérifiez les frais de tenue de compte et la carte associée."]},
+      {t:"Budget de démarrage",
+       s:"Prévoir de quoi tenir 4 à 6 semaines : le premier salaire et les aides (CAF) arrivent rarement tout de suite.",
+       d:["Dépôt de garantie du logement, premiers achats, frais de visa/OFII : le début coûte plus cher que la suite.","Ayez une carte internationale utilisable en complément du compte français en cours d'ouverture."]},
+      {t:"Bagages et expédition",
+       s:"Décider quoi emporter, quoi expédier à l'avance, et vérifier les franchises bagages de la compagnie aérienne.",
+       d:["Comparer les coûts d'envoi postal vs transporteur si vous expédiez des cartons en amont.","Prévoir de quoi tenir les premiers jours si les bagages ou colis prennent du retard."]}
+    ]
+  },
+  {
+    id:'arrivee', label:'Arrivée', desc:'Les toutes premières démarches une fois sur place.',
+    items:[
+      {t:"Validation du visa auprès de l'OFII", tag:"Non-UE", u:true,
+       s:"Les titulaires d'un VLS-TS doivent valider leur visa en ligne dans un délai fixé après l'arrivée.",
+       d:["Démarche en ligne sur le portail des étrangers en France du ministère de l'Intérieur.","Un timbre fiscal est à régler ; une visite médicale peut être demandée selon les cas.","Ne dépassez pas le délai indiqué sur votre visa."]},
+      {t:"Présentation à l'établissement scolaire",
+       s:"Se présenter au rectorat ou directement à l'école avec l'arrêté, le passeport et un RIB dès que possible.",
+       d:["Cela permet de finaliser l'inscription administrative et d'obtenir l'emploi du temps.","C'est aussi souvent le point de départ pour la sécurité sociale."]},
+      {t:"Carte SIM et forfait mobile",
+       s:"Un numéro français est nécessaire pour la banque, la CAF et la plupart des démarches en ligne.",
+       d:["Comparer les opérateurs principaux et les forfaits low-cost (MVNO).","Un forfait sans engagement est plus simple si vous ne restez qu'un an."]},
+      {t:"Finalisation du compte bancaire",
+       s:"Si le compte n'a pas été ouvert à distance, le finaliser en agence avec justificatif de domicile et l'arrêté.",
+       d:["Récupérer le RIB rapidement : il est demandé pour le salaire, la CAF et parfois le bail."]}
+    ]
+  },
+  {
+    id:'logement', label:'Logement', desc:'Trouver, sécuriser et équiper son logement.',
+    items:[
+      {t:"Recherche de logement",
+       s:"Colocation, résidence CROUS/étudiante ou location privée — souvent le poste le plus stressant.",
+       d:["Demander au rectorat/à l'école s'ils ont des contacts locaux ou d'anciens assistants à recontacter.","Les groupes Facebook d'assistants de langue par académie sont une bonne source de pistes."]},
+      {t:"Garant (caution)",
+       s:"Le dispositif public Visale offre une garantie locative gratuite pour celles et ceux sans garant français.",
+       d:["Utile en particulier pour les non-résident·es sans garant sur place.","La demande se fait en ligne avant la signature du bail."]},
+      {t:"Bail et état des lieux",
+       s:"Lire le bail attentivement et faire un état des lieux d'entrée détaillé pour protéger le dépôt de garantie.",
+       d:["Prendre des photos datées de chaque pièce et défaut existant.","Garder une copie signée du bail et de l'état des lieux."]},
+      {t:"Assurance habitation", tag:"Obligatoire",
+       s:"Obligatoire pour tout locataire ; une attestation est généralement exigée avant la remise des clés.",
+       d:["Comparer les offres des assureurs classiques et des banques.","L'attestation est aussi demandée par la CAF."]},
+      {t:"Aide au logement (CAF)",
+       s:"Demander l'APL ou l'ALS dès que vous avez une adresse fixe : le traitement du dossier prend plusieurs semaines.",
+       d:["La demande se fait en ligne sur caf.fr avec bail, RIB et justificatifs de revenus.","Les aides ne sont généralement pas rétroactives avant la date de dépôt : ne tardez pas."]},
+      {t:"Ouverture des compteurs et internet",
+       s:"Mettre le logement à son nom (électricité) et souscrire une box internet.",
+       d:["Compter parfois 1 à 2 semaines pour l'installation de la box.","Vérifier si l'ancien locataire a bien résilié son propre contrat d'électricité."]}
+    ]
+  },
+  {
+    id:'sante', label:'Santé & sécu', desc:'S\'assurer une couverture santé une fois affilié·e.',
+    items:[
+      {t:"Numéro de sécurité sociale",
+       s:"Pour les assistant·es, l'affiliation passe généralement par le rectorat ou l'organisme gestionnaire du programme.",
+       d:["Garder tous les documents d'identité et l'arrêté à portée de main pour ce dossier.","Le délai de traitement peut être long : ne pas hésiter à relancer l'établissement."]},
+      {t:"Carte Vitale",
+       s:"Une fois le numéro de sécurité sociale actif, demander la carte Vitale pour être remboursé·e directement.",
+       d:["En attendant la carte, garder les feuilles de soins pour un remboursement différé."]},
+      {t:"Médecin traitant",
+       s:"Déclarer un médecin traitant améliore le taux de remboursement des consultations.",
+       d:["La déclaration se fait via un formulaire simple signé avec le médecin choisi."]},
+      {t:"Mutuelle complémentaire",
+       s:"Une complémentaire santé couvre ce que la sécurité sociale ne rembourse pas entièrement.",
+       d:["Pas toujours indispensable pour une année courte, mais utile pour l'optique/dentaire."]}
+    ]
+  },
+  {
+    id:'admin', label:'Administratif continu', desc:'Ce qui suit tout au long de l\'année.',
+    items:[
+      {t:"Déclaration de revenus",
+       s:"Vérifier si une déclaration fiscale française est nécessaire selon votre statut de résidence et vos revenus.",
+       d:["Les règles dépendent des conventions fiscales entre la France et votre pays d'origine.","En cas de doute, se renseigner auprès du centre des impôts ou d'un conseiller."]},
+      {t:"Renouvellement du titre de séjour", tag:"Non-UE", u:true,
+       s:"Si le séjour se prolonge au-delà d'un an, anticiper le renouvellement environ deux mois avant l'expiration.",
+       d:["Suivre les délais précis indiqués sur votre titre : un dépôt tardif peut créer des complications."]},
+      {t:"Archivage des documents officiels",
+       s:"Conserver bulletins de salaire, attestations et justificatifs organisés pour toute démarche future.",
+       d:["Un dossier numérique scanné en complément du papier évite bien des soucis en cas de perte."]}
+    ]
+  },
+  {
+    id:'pratique', label:'Vie pratique', desc:'Petits repères qui simplifient le quotidien.',
+    items:[
+      {t:"Carte de réduction transport",
+       s:"Les cartes de réduction SNCF et les abonnements des réseaux locaux allègent le budget déplacements.",
+       d:["Comparer l'intérêt selon la fréquence de vos trajets et la région."]},
+      {t:"Vocabulaire administratif de base",
+       s:"Se familiariser avec les termes courants (Cerfa, tampon, RIB, attestation, arrêté) facilite chaque guichet.",
+       d:["Un petit lexique personnel, alimenté au fil des démarches, fait gagner un temps précieux."]},
+      {t:"Réseau d'entraide entre assistants",
+       s:"Les groupes d'assistants de langue et les prédécesseurs dans votre établissement sont une ressource précieuse.",
+       d:["Ils connaissent souvent les spécificités locales (agences, propriétaires, démarches de l'académie)."]}
+    ]
+  }
+];
+
+let activeTab = DATA[0].id;
+let completed = {};
+
+async function loadProgress(){
+  try{
+    const res = await window.storage.get('progress', false);
+    if(res && res.value){ completed = JSON.parse(res.value); }
+  }catch(e){ completed = {}; }
+  render();
+}
+
+async function saveProgress(){
+  try{ await window.storage.set('progress', JSON.stringify(completed), false); }
+  catch(e){ /* best effort */ }
+}
+
+function itemKey(catId, idx){ return catId + ':' + idx; }
+
+function totalItems(){
+  return DATA.reduce((n,c)=>n+c.items.length, 0);
+}
+function doneItems(){
+  return Object.values(completed).filter(Boolean).length;
+}
+
+function updateProgressRing(){
+  const total = totalItems();
+  const done = doneItems();
+  document.getElementById('doneCount').textContent = done;
+  document.getElementById('totalCount').textContent = total;
+  const circumference = 138;
+  const ratio = total ? done/total : 0;
+  const offset = circumference * (1 - ratio);
+  document.getElementById('ringFg').setAttribute('stroke-dashoffset', offset);
+}
+
+function renderTabs(){
+  const nav = document.getElementById('tabs');
+  nav.innerHTML = '';
+  DATA.forEach(cat=>{
+    const doneInCat = cat.items.filter((_,i)=>completed[itemKey(cat.id,i)]).length;
+    const btn = document.createElement('button');
+    btn.className = 'tab' + (cat.id===activeTab ? ' active':'');
+    btn.innerHTML = cat.label + ' <span class="count">'+doneInCat+'/'+cat.items.length+'</span>';
+    btn.onclick = ()=>{ activeTab = cat.id; render(); };
+    nav.appendChild(btn);
+  });
+}
+
+function renderMain(){
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+  const cat = DATA.find(c=>c.id===activeTab);
+
+  const heading = document.createElement('div');
+  heading.className = 'cat-heading';
+  heading.innerHTML = '<div><h2>'+cat.label+'</h2><p>'+cat.desc+'</p></div>';
+  main.appendChild(heading);
+
+  cat.items.forEach((item, idx)=>{
+    const key = itemKey(cat.id, idx);
+    const isDone = !!completed[key];
+    const el = document.createElement('div');
+    el.className = 'item' + (isDone ? ' done':'');
+
+    const tagHtml = item.tag ? '<span class="tag '+(item.u ? 'noneu':'urgent')+'">'+item.tag+'</span>' : '';
+    const detailsHtml = (item.d||[]).map(li=>'<li>'+li+'</li>').join('');
+
+    el.innerHTML = `
+      <div class="stamp">Validé</div>
+      <div class="item-row">
+        <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></div>
+        <div class="item-body">
+          <div class="item-title-row">
+            <span class="item-title">${item.t}</span>
+            ${tagHtml}
+          </div>
+          <div class="item-summary">${item.s}</div>
+        </div>
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="item-details"><div class="item-details-inner"><ul>${detailsHtml}</ul></div></div>
+    `;
+
+    const row = el.querySelector('.item-row');
+    const checkbox = el.querySelector('.checkbox');
+    checkbox.onclick = (e)=>{
+      e.stopPropagation();
+      const nowDone = !completed[key];
+      completed[key] = nowDone;
+      if(nowDone){
+        el.classList.add('done');
+        el.classList.remove('stamped');
+        void el.offsetWidth;
+        el.classList.add('stamped');
+      } else {
+        el.classList.remove('done','stamped');
+      }
+      updateProgressRing();
+      renderTabs();
+      saveProgress();
+    };
+    row.onclick = ()=>{ el.classList.toggle('expanded'); };
+
+    main.appendChild(el);
+  });
+}
+
+function render(){
+  renderTabs();
+  renderMain();
+  updateProgressRing();
+}
+
+document.getElementById('resetBtn').onclick = ()=>{
+  if(confirm('Réinitialiser toute la progression du dossier ?')){
+    completed = {};
+    saveProgress();
+    render();
+  }
+};
+
+loadProgress();
+</script>
+</body>
+</html>
